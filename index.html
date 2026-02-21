@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harness Engineering — Comic</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0a1a;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            padding: 20px;
+        }
+        .comic-title {
+            text-align: center;
+            padding: 50px 20px 40px;
+            max-width: 900px;
+            margin: 0 auto 30px;
+        }
+        .comic-title h1 {
+            font-size: 2.8em;
+            background: linear-gradient(135deg, #00f0ff, #8b5cf6, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .comic-title .subtitle {
+            color: #888;
+            font-size: 1.15em;
+            line-height: 1.6;
+        }
+        .comic-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .panel {
+            position: relative;
+            background: #12122a;
+            border: 2px solid #2a2a4a;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .panel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.25);
+            border-color: #8b5cf6;
+        }
+        .panel img {
+            width: 100%;
+            display: block;
+        }
+        .panel-number {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #8b5cf6;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 15px;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        .panel-caption {
+            padding: 20px 24px;
+            border-top: 1px solid #2a2a4a;
+            background: #0d0d20;
+        }
+        .panel-caption .caption-title {
+            font-size: 1.15em;
+            font-weight: 700;
+            color: #c8c8ff;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        .panel-caption .caption-text {
+            font-size: 0.95em;
+            color: #aaa;
+            line-height: 1.7;
+        }
+        .panel-caption .caption-text p {
+            margin-bottom: 8px;
+        }
+        .panel-caption .caption-text p:last-child {
+            margin-bottom: 0;
+        }
+        .panel-caption .caption-text ul {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+        .panel-caption .caption-text li {
+            margin-bottom: 4px;
+        }
+        .panel-caption .caption-text .highlight {
+            color: #a78bfa;
+            font-weight: 600;
+        }
+        .panel-caption .caption-text .strikethrough {
+            text-decoration: line-through;
+            color: #666;
+        }
+        .panel-caption .caption-text .arrow {
+            color: #00f0ff;
+            font-weight: bold;
+        }
+        .panel-caption .caption-text code {
+            background: #1a1a3a;
+            color: #c8c8ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        @media print {
+            body { background: #0a0a1a; padding: 0; margin: 0; }
+            .comic-title { padding: 20px 20px 10px; margin-bottom: 8px; }
+            .comic-grid { gap: 12px; }
+            .panel { break-inside: auto; page-break-inside: auto; }
+            .panel:hover { transform: none; box-shadow: none; }
+            .footer { padding: 20px; }
+        }
+        @page {
+            margin: 6mm;
+            size: A4;
+        }
+    </style>
+</head>
+<body>
+    <div class="comic-title">
+        <h1>Harness Engineering</h1>
+        <div class="subtitle">Как строить продукты руками AI-агентов &mdash; разбор опыта команды OpenAI<br>AI Boost</div>
+    </div>
+    <div class="comic-grid">
+
+        <!-- Slide 1 -->
+        <div class="panel">
+            <div class="panel-number">1</div>
+            <img src="images/slide_01.jpg" alt="Harness Engineering">
+            <div class="panel-caption">
+                <div class="caption-title">Harness Engineering: как строить продукты руками AI-агентов</div>
+                <div class="caption-text">
+                    <p>Разбор опыта команды OpenAI, которая 5 месяцев строила реальный продукт, не написав ни одной строки кода вручную. Весь код писал Codex &mdash; а люди выступали в роли дирижёров.</p>
+                    <p>Человек за пультом управления, вокруг &mdash; агенты-роботы, каждый работает за своим экраном. Ключевая идея: <span class="highlight">ты не пишешь код &mdash; ты дирижируешь</span>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="panel">
+            <div class="panel-number">2</div>
+            <img src="images/slide_02.jpg" alt="Контекст эксперимента">
+            <div class="panel-caption">
+                <div class="caption-title">Контекст эксперимента</div>
+                <div class="caption-text">
+                    <p>Что сделала команда OpenAI:</p>
+                    <ul>
+                        <li><span class="highlight">5 месяцев, 0 строк кода вручную</span> &mdash; всё писал Codex</li>
+                        <li>~1 000 000 строк кода, ~1 500 PR&rsquo;ов</li>
+                        <li>Реальный продукт с реальными пользователями</li>
+                        <li>Оценка: <span class="highlight">в 10 раз быстрее</span> ручной разработки</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="panel">
+            <div class="panel-number">3</div>
+            <img src="images/slide_03.jpg" alt="Главный тезис">
+            <div class="panel-caption">
+                <div class="caption-title">Главный тезис</div>
+                <div class="caption-text">
+                    <p>Люди перестают писать код и начинают проектировать среду, в которой агенты пишут код эффективно.</p>
+                    <p>Новая роль &mdash; не &laquo;автор кода&raquo;, а <span class="highlight">&laquo;архитектор среды&raquo;</span>. Название подхода &mdash; <span class="highlight">Harness Engineering</span> (инженерия обвязки).</p>
+                    <p>Слева &mdash; уставший разработчик за клавиатурой. Справа &mdash; человек рисует схему на доске, агенты вокруг выполняют задачи. Между ними &mdash; стрелка перехода: <span class="highlight">Shift</span>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="panel">
+            <div class="panel-number">4</div>
+            <img src="images/slide_04.png" alt="Карта 7 принципов">
+            <div class="panel-caption">
+                <div class="caption-title">Карта 7 принципов</div>
+                <div class="caption-text">
+                    <p>Обзор всей структуры доклада &mdash; 7 ступеней зрелости:</p>
+                    <ul>
+                        <li>1. Ты &mdash; архитектор среды</li>
+                        <li>2. Знания живут в репозитории</li>
+                        <li>3. Архитектура закодирована механически</li>
+                        <li>4. Приложение &laquo;читаемо&raquo; для агента</li>
+                        <li>5. Автоматическая сборка мусора</li>
+                        <li>6. Скорость важнее перфекционизма</li>
+                        <li>7. Полный цикл автономности</li>
+                    </ul>
+                    <p>Нижние ступени &mdash; фундамент (среда, знания), верхние &mdash; автономность.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="panel">
+            <div class="panel-number">5</div>
+            <img src="images/slide_05.png" alt="Принцип 1: Архитектор среды">
+            <div class="panel-caption">
+                <div class="caption-title">Принцип 1: Архитектор среды</div>
+                <div class="caption-text">
+                    <p>Когда агент буксует &mdash; проблема не в промпте, а в среде.</p>
+                    <ul>
+                        <li>Вначале прогресс был медленным &mdash; среда была &laquo;недоспецифицирована&raquo;</li>
+                        <li>Правильный вопрос: <span class="highlight">&laquo;Какой возможности не хватает в окружении агента?&raquo;</span></li>
+                        <li>Инструмент? Документ? Линтер? Тест? Скрипт?</li>
+                    </ul>
+                    <p><span class="strikethrough">&laquo;Как написать лучший промпт?&raquo;</span> <span class="arrow">&rarr;</span> <span class="highlight">&laquo;Чего не хватает в среде?&raquo;</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="panel">
+            <div class="panel-number">6</div>
+            <img src="images/slide_06.png" alt="Цикл улучшения среды">
+            <div class="panel-caption">
+                <div class="caption-title">Принцип 1: Цикл улучшения среды</div>
+                <div class="caption-text">
+                    <p>Как это работает на практике:</p>
+                    <ul>
+                        <li>Разбивай на блоки: design <span class="arrow">&rarr;</span> code <span class="arrow">&rarr;</span> review <span class="arrow">&rarr;</span> test</li>
+                        <li>Задача <span class="arrow">&rarr;</span> Агент работает <span class="arrow">&rarr;</span> Плохой результат? <span class="arrow">&rarr;</span> Добавь контекст/инструмент <span class="arrow">&rarr;</span> Повтори</li>
+                        <li>Каждый &laquo;фикс среды&raquo; ускоряет <span class="highlight">ВСЕ</span> будущие задачи</li>
+                    </ul>
+                    <p>В центре цикла &mdash; спираль роста. Каждая итерация визуально чуть больше предыдущей &mdash; среда &laquo;растёт&raquo;. <span class="highlight">Compound effect</span>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="panel">
+            <div class="panel-number">7</div>
+            <img src="images/slide_07.jpg" alt="Принцип 2: Знания в репозитории">
+            <div class="panel-caption">
+                <div class="caption-title">Принцип 2: Знания живут в репозитории</div>
+                <div class="caption-text">
+                    <p>Для агента <span class="highlight">не существует ничего</span>, что не лежит в репо.</p>
+                    <ul>
+                        <li>Slack, Google Docs, устные договорённости &mdash; невидимы для агента</li>
+                        <li>Один огромный <code>AGENTS.md</code> на 1000 строк &mdash; НЕ работает:</li>
+                        <li>Вытесняет полезный контекст</li>
+                        <li>&laquo;Когда всё важно &mdash; ничего не важно&raquo;</li>
+                        <li>Мгновенно устаревает</li>
+                    </ul>
+                    <p>Робот-агент может видеть только яркую иконку git-репозитория. Всё остальное &mdash; за стеной, в мире призраков.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="panel">
+            <div class="panel-number">8</div>
+            <img src="images/slide_08.png" alt="Progressive Disclosure">
+            <div class="panel-caption">
+                <div class="caption-title">Принцип 2: Progressive Disclosure</div>
+                <div class="caption-text">
+                    <p>Паттерн &laquo;оглавление + глубокие документы&raquo;:</p>
+                    <ul>
+                        <li><code>AGENTS.md</code> &mdash; ~100 строк, только карта &laquo;куда смотреть&raquo;</li>
+                        <li><code>docs/design-docs/</code> &mdash; проектные решения</li>
+                        <li><code>docs/exec-plans/</code> &mdash; планы выполнения</li>
+                        <li><code>docs/product-specs/</code> &mdash; спецификации</li>
+                    </ul>
+                    <p>Агент начинает с маленького файла и углубляется по необходимости. Метафора: <span class="highlight">карта метро</span> &mdash; маленькая схема, откуда можно попасть в любой район.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9 -->
+        <div class="panel">
+            <div class="panel-number">9</div>
+            <img src="images/slide_09.jpg" alt="Механическая архитектура">
+            <div class="panel-caption">
+                <div class="caption-title">Принцип 3: Механическая архитектура</div>
+                <div class="caption-text">
+                    <p>Агенты реплицируют паттерны из репо &mdash; <span class="highlight">включая плохие</span>. Без ограничений код деградирует (&laquo;энтропия&raquo;).</p>
+                    <p>Решение &mdash; слоёная архитектура:</p>
+                    <p><code>Types</code> <span class="arrow">&rarr;</span> <code>Config</code> <span class="arrow">&rarr;</span> <code>Repo</code> <span class="arrow">&rarr;</span> <code>Service</code> <span class="arrow">&rarr;</span> <code>Runtime</code> <span class="arrow">&rarr;</span> <code>UI</code></p>
+                    <p>Зависимости только &laquo;вперёд&raquo;, кросс-доменные вещи &mdash; через Providers (auth, telemetry, flags).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="panel">
+            <div class="panel-number">10</div>
+            <img src="images/slide_10.png" alt="Границы vs Свобода">
+            <div class="panel-caption">
+                <div class="caption-title">Принцип 3: Границы vs Свобода</div>
+                <div class="caption-text">
+                    <p><span class="highlight">Enforce boundaries, allow autonomy locally.</span></p>
+                    <p>Контролируй строго: границы модулей, валидация данных, структура зависимостей.</p>
+                    <p>Оставь свободным: стиль кода, выбор библиотек внутри слоя.</p>
+                    <p>Лайфхак: ошибки линтеров содержат инструкции по исправлению &mdash; агент читает сообщение об ошибке и чинит сам. Жёсткие красные границы снаружи, мягкая зелёная свобода внутри.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11 -->
+        <div class="panel">
+            <div class="panel-number">11</div>
+            <img src="images/slide_11.jpg" alt="Читаемое приложение">
+            <div class="panel-caption">
+                <div class="caption-title">Принцип 4: Читаемое приложение</div>
+                <div class="caption-text">
+                    <p>Бутылочное горлышко &mdash; не генерация кода, а <span class="highlight">способность агента проверить свою работу</span>.</p>
+                    <ul>
+                        <li>Запуск приложения &mdash; отдельный инстанс на worktree</li>
+                        <li>Работа с UI &mdash; Chrome DevTools Protocol</li>
+                        <li>Логи и метрики &mdash; локальный observability-стек</li>
+                        <li>Запросы к данным &mdash; LogQL / PromQL / TraceQL</li>
+                    </ul>
+                    <p>Агент не слепой &mdash; у него есть &laquo;глаза&raquo; на приложение: браузер, терминал, дашборд, DOM-дерево.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12 -->
+        <div class="panel">
+            <div class="panel-number">12</div>
+            <img src="images/slide_12.png" alt="Измеримые промпты">
+            <div class="panel-caption">
+                <div class="caption-title">Принцип 4: Измеримые промпты</div>
+                <div class="caption-text">
+                    <p>Когда агент может измерить &mdash; промпты становятся точными:</p>
+                    <ul>
+                        <li>&laquo;Убедись, что старт сервиса &lt; 800ms&raquo;</li>
+                        <li>&laquo;Ни один span не превышает 2 секунды&raquo;</li>
+                    </ul>
+                    <p>На практике: MCP-серверы для браузера, БД, логов. Каждая задача &mdash; изолированная среда.</p>
+                    <p><span class="strikethrough">&laquo;Сделай быстрее&raquo;</span> <span class="arrow">&rarr;</span> <span class="highlight">&laquo;Убедись, что метрика X в пороге Y&raquo;</span>. Расплывчатое перечёркнуто, точное &mdash; выделено.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13 -->
+        <div class="panel">
+            <div class="panel-number">13</div>
+            <img src="images/slide_13.jpg" alt="Сборка мусора">
+            <div class="panel-caption">
+                <div class="caption-title">Принцип 5: Автоматическая сборка мусора</div>
+                <div class="caption-text">
+                    <p>Проблема: <span class="highlight">20% времени</span> (каждую пятницу!) &mdash; ручная чистка &laquo;AI slop&raquo;.</p>
+                    <p>Решение &mdash; автоматический GC:</p>
+                    <ul>
+                        <li>Зафиксируй &laquo;золотые принципы&raquo; в репо</li>
+                        <li>Фоновые агенты по расписанию сканируют нарушения</li>
+                        <li>Автоматические PR&rsquo;ы на рефакторинг</li>
+                        <li>Большинство ревьюится за минуту и автомёрджится</li>
+                    </ul>
+                    <p>Аналогия: &laquo;Техдолг &mdash; кредит под высокий %. Гаси ежедневно.&raquo;</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14 -->
+        <div class="panel">
+            <div class="panel-number">14</div>
+            <img src="images/slide_14.jpg" alt="Скорость важнее перфекционизма">
+            <div class="panel-caption">
+                <div class="caption-title">Принцип 6: Скорость важнее перфекционизма</div>
+                <div class="caption-text">
+                    <p>Новая философия мёрджа:</p>
+                    <ul>
+                        <li>PR&rsquo;ы короткоживущие, мёрдж-гейты минимальные</li>
+                        <li>Flaky тесты чинятся follow-up&rsquo;ами, не блокируют прогресс</li>
+                        <li>Review: agent-to-agent</li>
+                    </ul>
+                    <p>Почему работает: <span class="highlight">стоимость исправления дешёвая</span> (агент чинит быстро), <span class="highlight">стоимость ожидания &mdash; дорогая</span> (блокирует людей). Весы наклонены: ожидание дороже.</p>
+                    <p>Caveat: работает только при высокой пропускной способности агентов.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15 -->
+        <div class="panel">
+            <div class="panel-number">15</div>
+            <img src="images/slide_15.png" alt="Полный цикл автономности">
+            <div class="panel-caption">
+                <div class="caption-title">Принцип 7: Полный цикл автономности</div>
+                <div class="caption-text">
+                    <p>Агент по одному промпту может:</p>
+                    <ul>
+                        <li>Проверить состояние кодовой базы</li>
+                        <li>Воспроизвести баг <span class="arrow">&rarr;</span> записать видео</li>
+                        <li>Реализовать фикс <span class="arrow">&rarr;</span> проверить <span class="arrow">&rarr;</span> записать видео</li>
+                        <li>Открыть PR <span class="arrow">&rarr;</span> ответить на фидбэк</li>
+                        <li>Исправить ошибки сборки</li>
+                        <li><span class="highlight">Эскалировать человеку только когда нужно суждение</span></li>
+                        <li>Замёрджить изменение</li>
+                    </ul>
+                    <p>Это не магия &mdash; это результат всех предыдущих инвестиций в среду.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 16 -->
+        <div class="panel">
+            <div class="panel-number">16</div>
+            <img src="images/slide_16.png" alt="Чеклист">
+            <div class="panel-caption">
+                <div class="caption-title">Чеклист: что внедрять у себя</div>
+                <div class="caption-text">
+                    <p><span class="highlight">Документация:</span></p>
+                    <ul>
+                        <li><code>AGENTS.md</code> / <code>CLAUDE.md</code> &mdash; короткий, только навигация</li>
+                        <li><code>docs/</code> &mdash; структурированная база знаний</li>
+                        <li>Знания из чатов переносятся в репо</li>
+                    </ul>
+                    <p><span class="highlight">Качество:</span></p>
+                    <ul>
+                        <li>Архитектурные инварианты в линтерах и тестах</li>
+                        <li>Ошибки линтеров содержат инструкции</li>
+                        <li>&laquo;Золотые принципы&raquo; проверяются автоматически</li>
+                        <li>Фоновые задачи чистят техдолг</li>
+                    </ul>
+                    <p><span class="highlight">Инфраструктура:</span></p>
+                    <ul>
+                        <li>Агент может запустить приложение и увидеть результат</li>
+                        <li>Доступ к логам, метрикам, трейсам</li>
+                        <li>Каждая задача &mdash; изолированная среда (worktree)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17 -->
+        <div class="panel">
+            <div class="panel-number">17</div>
+            <img src="images/slide_17.jpg" alt="Главный takeaway">
+            <div class="panel-caption">
+                <div class="caption-title">Главный takeaway</div>
+                <div class="caption-text">
+                    <p>Mindset-сдвиг:</p>
+                    <p><span class="strikethrough">&laquo;Напиши лучший промпт&raquo;</span> <span class="arrow">&rarr;</span> <span class="highlight">&laquo;Что добавить в среду, чтобы агент справился сам?&raquo;</span></p>
+                    <p>Каждое улучшение среды &mdash; это <span class="highlight">compound investment</span>: оно ускоряет все будущие задачи, для всех агентов, навсегда.</p>
+                    <p>График экспоненциального роста: ось X &mdash; &laquo;инвестиции в среду&raquo;, ось Y &mdash; &laquo;эффективность агентов&raquo;. Кривая идёт вверх с ускорением.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer">
+        Создано <a href="https://t.me/nlp_daily" target="_blank" style="color: #8b5cf6; text-decoration: none;">@nlp_daily</a>
+    </div>
+</body>
+</html>
